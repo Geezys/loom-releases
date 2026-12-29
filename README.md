@@ -11,7 +11,7 @@
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20Read--Only-34D399?style=flat-square&labelColor=101216)](#隐私与安全--privacy--security)
 [![Runtime](https://img.shields.io/badge/Runtime-Portable%20Python%203.12-F59E0B?style=flat-square&labelColor=101216)](#快速安装--quick-install)
 
-[中文介绍](#中文介绍) · [English](#english) · [下载最新版 Download v2.2.0](https://github.com/Geezys/loom-releases/releases/latest)
+[中文介绍](#中文介绍) · [English](#english) · [下载最新版 Download v2.2.1](https://github.com/Geezys/loom-releases/releases/latest)
 
 <br />
 
@@ -51,7 +51,7 @@
 - **Token 估算成本与缓存节省统计**：内置主流模型参考单价（支持自定义覆盖），实时量化各 AI、各项目与各模型的估算成本与缓存命中节省率。
 - **单任务实时步骤追踪**：点击任意活跃任务即可展开实时步骤抽屉，每 3 秒增量刷新步骤时间线、调用模型、耗时与涉及文件。
 - **真实多 AI 文件返工闭环**：在泳道视图中自动标出被多个 AI 接力修改或高频返工的文件，量化一次通过率。
-- **系统托盘 + 开机自启 + 一键静默更新**：支持 Windows 托盘常驻、Mini HUD 浮窗、当前用户级开机自启开关，以及应用内一键下载、静默覆盖并自动重启。
+- **系统托盘 + 游戏全屏自动隐藏 + 一键静默更新**：支持 Windows 托盘常驻、Mini HUD 浮窗（进入全屏/无边框游戏自动隐藏，退回桌面自动恢复）、开机自启开关，以及应用内一键下载静默覆盖重启。
 
 ### 本地只读架构
 
@@ -73,7 +73,7 @@ flowchart LR
 
 ### 快速安装
 
-1. 前往 [**Releases 页面**](https://github.com/Geezys/loom-releases/releases/latest) 下载最新的 **`Loom-Setup-v2.2.0.exe`**。
+1. 前往 [**Releases 页面**](https://github.com/Geezys/loom-releases/releases/latest) 下载最新的 **`Loom-Setup-v2.2.1.exe`**。
 2. 双击运行图形安装向导（内置便携 Python 3.12 运行时，**无需手动安装 Python 或任何依赖**）。
 3. 安装完成后，从桌面 `LOOM` 快捷方式启动即可使用。
 
@@ -103,11 +103,11 @@ When multiple AI coding agents work alongside each other across your repositorie
 - **Estimated Token Cost & Cache Savings**: Built-in reference model pricing (customizable in Settings) tracking estimated USD spend and cache-hit savings across engines, projects, and models.
 - **Live Single-Task Step Tracing**: Click any active task to open a live step drawer with 3-second incremental timeline, model, elapsed time, and touched-file updates.
 - **Multi-AI File Rework Tracking**: Identifies files edited across multiple AIs and calculates first-pass completion rates directly inside the Swimlane view.
-- **System Tray, Autostart & Silent In-App Updates**: Windows tray menu, Mini HUD pill, user-level autostart toggle (`HKCU`), and one-click `/silent` in-place upgrades with automatic relaunch.
+- **System Tray, Gaming Auto-Hide & Silent Updates**: Windows tray menu, Mini HUD pill (auto-hides during fullscreen/borderless games and restores on desktop return), user-level autostart (`HKCU`), and one-click `/silent` in-place upgrades.
 
 ### Quick Install
 
-1. Download **`Loom-Setup-v2.2.0.exe`** from the [**Latest Release**](https://github.com/Geezys/loom-releases/releases/latest).
+1. Download **`Loom-Setup-v2.2.1.exe`** from the [**Latest Release**](https://github.com/Geezys/loom-releases/releases/latest).
 2. Run the Windows installer — it bundles a self-contained portable Python 3.12 runtime with zero external setup required.
 3. Launch **Loom** from your desktop shortcut.
 
