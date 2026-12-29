@@ -11,7 +11,7 @@
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20Read--Only-34D399?style=flat-square&labelColor=101216)](#隐私与安全--privacy--security)
 [![Runtime](https://img.shields.io/badge/Runtime-Portable%20Python%203.12-F59E0B?style=flat-square&labelColor=101216)](#快速安装--quick-install)
 
-[中文介绍](#中文介绍) · [English](#english) · [下载最新版 Download v2.2.1](https://github.com/Geezys/loom-releases/releases/latest)
+[中文介绍](#中文介绍) · [English](#english) · [下载最新版 Download v2.3.0](https://github.com/Geezys/loom-releases/releases/latest)
 
 <br />
 
@@ -33,7 +33,7 @@
   <sub>四大核心视图：实时遥测 · 项目占比 · 活跃热力图 · 多 AI 协同泳道</sub>
 </div>
 
-### 支持监控的 6 大 AI 引擎
+### 支持监控的 7 大 AI 引擎（含本地推理）
 
 | AI 引擎 | 谱系标识色 | 采集能力 |
 | :--- | :---: | :--- |
@@ -43,15 +43,19 @@
 | **Cospan 协同** | `●` 琥珀黄 `#F59E0B` | 跨引擎派活台账、上下游交接链路与任务结果追踪 |
 | **Claude Code** | `●` 靛蓝色 `#818CF8` | 会话归属、活跃趋势与跨 AI 接力分析 |
 | **GitHub Copilot** | `●` 珊瑚玫红 `#FB7185` | 只读采集 `~/.copilot/`（桌面版 + CLI）会话、模型与 Token 用量 |
+| **ComfyUI** | `●` 亮酸橙绿 `#A3E635` | 实时出图/视频队列、GPU 与 VRAM 显存遥测、离线本地产出回退与快捷中断 |
+
+> 同时支持自动探测本机 **Ollama（11434）** 与 **LM Studio（1234）** 本地推理在线状态及驻留模型。
 
 ### 核心特性
 
 - **Obsidian Bento 深色画册体系**：统一全站 4 大视图（实时 / 项目 / 趋势 / 泳道）与 9 个弹窗抽屉，同时兼容浅色主题。
 - **可折叠悬浮侧栏 + 统一设置中心**：左侧支持 68px 图标态 / 216px 展开态自由切换并实时展示在线引擎；主题、同步、限额冷却、项目规则、AI 台账分析、已完成归档与版本更新全部收拢于设置中心。
+- **ComfyUI 独立算力卡 + GPU/VRAM 遥测**：在线展示显卡型号、显存占比、当前运行模型与队列，操作按钮独立分区，离线自动收起并回退本地历史产出。
 - **Token 估算成本与缓存节省统计**：内置主流模型参考单价（支持自定义覆盖），实时量化各 AI、各项目与各模型的估算成本与缓存命中节省率。
-- **单任务实时步骤追踪**：点击任意活跃任务即可展开实时步骤抽屉，每 3 秒增量刷新步骤时间线、调用模型、耗时与涉及文件。
+- **单任务实时步骤追踪 + 周/月报 Markdown 导出**：点击任意活跃任务可每 3 秒追踪实时步骤；在「设置 → 数据与工具」一键导出 7 天 / 30 天 Obsidian 兼容复盘报告。
 - **真实多 AI 文件返工闭环**：在泳道视图中自动标出被多个 AI 接力修改或高频返工的文件，量化一次通过率。
-- **系统托盘 + 游戏全屏自动隐藏 + 一键静默更新**：支持 Windows 托盘常驻、Mini HUD 浮窗（进入全屏/无边框游戏自动隐藏，退回桌面自动恢复）、开机自启开关，以及应用内一键下载静默覆盖重启。
+- **系统托盘 + 游戏全屏免打扰 + 桌面提醒 + 一键静默更新**：支持任务完成/报错 Windows 通知、全屏/无边框游戏自动隐藏浮窗并静音提醒、开机自启开关与应用内一键静默覆盖升级。
 
 ### 本地只读架构
 
@@ -64,16 +68,17 @@ flowchart LR
     D["GitHub Copilot"]
     E["Claude Code"]
     F["Cospan 协同"]
+    G["ComfyUI / 本地推理"]
   end
 
-  A & B & C & D & E & F -->|只读元数据解析| L["Loom 本地引擎<br/>Portable Python 3.12"]
+  A & B & C & D & E & F & G -->|只读元数据解析| L["Loom 本地引擎<br/>Portable Python 3.12"]
   L --> UI["Obsidian Bento 控制台<br/>实时 · 项目 · 趋势 · 泳道"]
   L --> HUD["Windows 桌面 Mini HUD"]
 ```
 
 ### 快速安装
 
-1. 前往 [**Releases 页面**](https://github.com/Geezys/loom-releases/releases/latest) 下载最新的 **`Loom-Setup-v2.2.1.exe`**。
+1. 前往 [**Releases 页面**](https://github.com/Geezys/loom-releases/releases/latest) 下载最新的 **`Loom-Setup-v2.3.0.exe`**。
 2. 双击运行图形安装向导（内置便携 Python 3.12 运行时，**无需手动安装 Python 或任何依赖**）。
 3. 安装完成后，从桌面 `LOOM` 快捷方式启动即可使用。
 
@@ -85,7 +90,7 @@ flowchart LR
 
 When multiple AI coding agents work alongside each other across your repositories, Loom automatically observes their local session metadata in **read-only mode** and renders an editorial **Obsidian Bento** dashboard — showing live agent status, project attribution, cross-AI handoff flows, 14-day telemetry trends, and multi-AI file rework loops at a glance.
 
-### Supported AI Engines (6-Color Spectral System)
+### Supported AI Engines (7-Color Spectral System + Local LLMs)
 
 | AI Engine | Accent Color | Observed Telemetry |
 | :--- | :---: | :--- |
@@ -95,19 +100,23 @@ When multiple AI coding agents work alongside each other across your repositorie
 | **Cospan** | `●` Amber `#F59E0B` | Cross-AI dispatch ledger, handoff edges & job completion tracking |
 | **Claude Code** | `●` Indigo `#818CF8` | Project attribution, activity heatmap & handoff continuity |
 | **GitHub Copilot** | `●` Coral Rose `#FB7185` | Read-only `~/.copilot/` (Desktop & CLI) sessions, models & token usage |
+| **ComfyUI** | `●` Lime `#A3E635` | Live generation queue, GPU/VRAM telemetry, offline output fallback & interrupt |
+
+> Also auto-detects local **Ollama (11434)** and **LM Studio (1234)** online status and loaded models.
 
 ### Key Highlights
 
 - **Obsidian Bento Dark UI**: Cohesive `#050608` / `#101216` dark-glass design across all 4 views (*Live*, *Projects*, *Trends*, *Swimlane*) and 9 modals/drawers, with full light-mode support.
 - **Collapsible Floating Rail & Unified Settings**: Switch smoothly between a 68px icon rail and a 216px expanded rail with live engine indicators; Theme, Sync, Quota & Cooldown, Project Rules, AI Ledger Analysis, Completed Archive, and Updates live cleanly in one Settings modal.
+- **Dedicated ComfyUI Compute Card & GPU/VRAM Telemetry**: Live GPU model, VRAM usage bar, active models/queue with isolated controls; auto-hides when offline and falls back to local output history.
 - **Estimated Token Cost & Cache Savings**: Built-in reference model pricing (customizable in Settings) tracking estimated USD spend and cache-hit savings across engines, projects, and models.
-- **Live Single-Task Step Tracing**: Click any active task to open a live step drawer with 3-second incremental timeline, model, elapsed time, and touched-file updates.
+- **Live Step Tracing & Weekly/Monthly Markdown Reports**: Click any active task for 3-second live step updates; export 7d/30d Obsidian-ready Markdown reviews from **Settings → Data & Tools**.
 - **Multi-AI File Rework Tracking**: Identifies files edited across multiple AIs and calculates first-pass completion rates directly inside the Swimlane view.
-- **System Tray, Gaming Auto-Hide & Silent Updates**: Windows tray menu, Mini HUD pill (auto-hides during fullscreen/borderless games and restores on desktop return), user-level autostart (`HKCU`), and one-click `/silent` in-place upgrades.
+- **System Tray, Gaming Auto-Hide, Notifications & Silent Updates**: Windows completion/error notifications (auto-muted in fullscreen/borderless games), Mini HUD auto-hide, user-level autostart (`HKCU`), and one-click `/silent` upgrades.
 
 ### Quick Install
 
-1. Download **`Loom-Setup-v2.2.1.exe`** from the [**Latest Release**](https://github.com/Geezys/loom-releases/releases/latest).
+1. Download **`Loom-Setup-v2.3.0.exe`** from the [**Latest Release**](https://github.com/Geezys/loom-releases/releases/latest).
 2. Run the Windows installer — it bundles a self-contained portable Python 3.12 runtime with zero external setup required.
 3. Launch **Loom** from your desktop shortcut.
 
